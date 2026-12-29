@@ -97,11 +97,10 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-f
 <body>
 <header>
   <div class="container nav">
-    <a class="logo" href="#home"><span class="logo-mark">☕</span> socafe</a>
+    <a class="logo" href="#home">socafe</a>
     <nav aria-label="Главная навигация">
       <a href="#home">Главная</a><a href="#menu">Меню</a><a href="#about">О нас</a><a href="#contacts">Контакты</a>
     </nav>
-    <a class="nav-cta" href="#menu">Выбрать кофе ↗</a>
   </div>
 </header>
 
@@ -111,17 +110,17 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-f
       <div class="eyebrow">Кофейня для твоего момента</div>
       <h1>Больше,<br>чем просто <span>кофе.</span></h1>
       <p>Аромат свежего кофе, уютная атмосфера и вкусные блюда. Найди свой маленький повод остановиться и насладиться моментом.</p>
-      <div class="actions"><a class="btn primary" href="#menu">Открыть меню ↗</a><a class="btn" href="#about">Наша история</a></div>
+      <div class="actions"><a class="btn primary" href="#menu">Открыть меню</a><a class="btn" href="#about">Наша история</a></div>
     </div>
     <div class="hero-photo reveal">
       <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=85" alt="Кофе в уютной кофейне" onerror="this.src='https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=85'">
-      <div class="photo-label">Твой уютный уголок ☕</div>
+      <div class="photo-label">Твой уютный уголок</div>
     </div>
   </section>
 
   <div class="container features reveal">
-    <div class="feature"><span class="feature-icon">✦</span><div><strong>Свежие ингредиенты</strong><small>Вкус в каждой детали</small></div></div>
-    <div class="feature"><span class="feature-icon">☕</span><div><strong>Кофе с настроением</strong><small>От классики до авторских</small></div></div>
+    <div class="feature"><span class="feature-icon">✧</span><div><strong>Свежие ингредиенты</strong><small>Вкус в каждой детали</small></div></div>
+    <div class="feature"><span class="feature-icon">◌</span><div><strong>Кофе с настроением</strong><small>От классики до авторских</small></div></div>
     <div class="feature"><span class="feature-icon">♡</span><div><strong>Уютная атмосфера</strong><small>Место для твоего отдыха</small></div></div>
   </div>
 
@@ -162,14 +161,14 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-f
         <div class="contact-item"><small>Адрес · вымышленный</small><p>ул. Кофейная, 12, город Socaville</p></div>
         <div class="contact-item"><small>Телефон · пример</small><p>7 9999 9999</p></div>
         <div class="contact-item"><small>Часы работы</small><p>Ежедневно · 08:00–22:00</p></div>
-        <a class="btn primary" href="#home">Вернуться наверх ↑</a>
+        <a class="btn primary" href="#home">Вернуться наверх</a>
       </div>
     </div>
     <p class="demo-note">Socafe — вымышленная кофейня и демонстрационный сайт для портфолио. Адрес, меню, цены и контакты не относятся к реальному заведению.</p>
   </section>
 </main>
 
-<footer><div class="container footer-row"><span class="logo" style="font-size:22px"><span class="logo-mark">☕</span> socafe</span><span>Демонстрационный проект · 2026</span><span>Создано с любовью к кофе</span></div></footer>
+<footer><div class="container footer-row"><span class="logo" style="font-size:22px">socafe</span><span>Демонстрационный проект · 2026</span><span>Создано с любовью к кофе</span></div></footer>
 
 <script>
 const tabs=document.querySelectorAll('.tab');
@@ -181,10 +180,18 @@ tabs.forEach(tab=>tab.addEventListener('click',()=>{
     card.style.display=(filter==='all'||card.dataset.category===filter)?'block':'none';
   });
 }));
+let lastScrollY=window.scrollY;
 const observer=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{
-    if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}
+    const el=entry.target;
+    if(entry.isIntersecting){
+      el.classList.toggle('from-top',window.scrollY<lastScrollY);
+      el.classList.add('visible');
+    }else{
+      el.classList.remove('visible');
+    }
   });
+  lastScrollY=window.scrollY;
 },{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 </script>

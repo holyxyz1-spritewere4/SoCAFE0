@@ -92,6 +92,20 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-f
  section{padding:48px 0}.contact-box h2{font-size:38px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;filter:none;transition:none}*{transition:none!important}}
+
+/* Строгая геометрия без скруглений */
+*,*::before,*::after{border-radius:0!important}
+.menu-card{cursor:pointer}
+.menu-card:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.72);backdrop-filter:blur(0);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s,backdrop-filter .3s}
+.modal.open{opacity:1;visibility:visible;backdrop-filter:blur(8px)}
+.modal-box{width:min(560px,100%);background:var(--panel);border:1px solid var(--line);transform:translateY(25px) scale(.97);opacity:0;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .35s;overflow:hidden}
+.modal.open .modal-box{transform:translateY(0) scale(1);opacity:1}
+.modal-box img{width:100%;height:260px;object-fit:cover;display:block}
+.modal-content{padding:25px}.modal-content h3{font-size:30px;font-weight:normal;margin-bottom:10px}.modal-content p{color:var(--muted);font-family:Arial,sans-serif;font-size:14px}
+.modal-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:20px;color:var(--accent2);font-size:20px}
+.modal-close{border:1px solid var(--line);background:transparent;color:var(--cream);padding:8px 14px;cursor:pointer;transition:background .2s}.modal-close:hover{background:var(--accent);color:#100d0b}
+@media(prefers-reduced-motion:reduce){.modal,.modal-box{transition:none}}
 </style>
 </head>
 <body>
@@ -139,7 +153,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-f
       <article class="menu-card reveal" data-category="coffee"><img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800&q=80" alt="Латте"><div class="menu-info"><h3>Латте</h3><p>Мягкий кофе с бархатистым молоком.</p><div class="price-row"><span>1 400 ₸</span><span>Нежный вкус</span></div></div></article>
       <article class="menu-card reveal" data-category="coffee"><img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=800&q=80" alt="Айс-кофе"><div class="menu-info"><h3>Айс-кофе</h3><p>Освежающий кофе со льдом для тёплого дня.</p><div class="price-row"><span>1 500 ₸</span><span>Холодный</span></div></div></article>
       <article class="menu-card reveal" data-category="salad"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80" alt="Овощной салат"><div class="menu-info"><h3>Свежий салат</h3><p>Хрустящие овощи, зелень и лёгкая заправка.</p><div class="price-row"><span>2 200 ₸</span><span>Лёгкий</span></div></div></article>
-      <article class="menu-card reveal" data-category="salad"><img src="https://images.unsplash.com/photo-1547661061-7c4f6a7f7e1a?auto=format&fit=crop&w=800&q=80" alt="Салат с курицей"><div class="menu-info"><h3>Салат с курицей</h3><p>Нежная курица, листья салата и сезонные овощи.</p><div class="price-row"><span>2 800 ₸</span><span>Сытный</span></div></div></article>
+      <article class="menu-card reveal" data-category="salad"><img src="https://images.unsplash.com/photo-1546793665-c74683d6e964?auto=format&fit=crop&w=800&q=80" alt="Салат с курицей"><div class="menu-info"><h3>Салат с курицей</h3><p>Нежная курица, листья салата и сезонные овощи.</p><div class="price-row"><span>2 800 ₸</span><span>Сытный</span></div></div></article>
       <article class="menu-card reveal" data-category="salad"><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80" alt="Зелёный салат"><div class="menu-info"><h3>Зелёный микс</h3><p>Свежая зелень, авокадо и авторский соус.</p><div class="price-row"><span>2 500 ₸</span><span>Авторский</span></div></div></article>
     </div>
   </section>
@@ -167,10 +181,37 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-f
     <p class="demo-note">Socafe — вымышленная кофейня и демонстрационный сайт для портфолио. Адрес, меню, цены и контакты не относятся к реальному заведению.</p>
   </section>
 </main>
+<div class="modal" id="dishModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box"><img id="modalImage" src="" alt="">
+    <div class="modal-content"><h3 id="modalTitle"></h3><p id="modalDescription"></p>
+      <div class="modal-bottom"><span id="modalPrice"></span><button class="modal-close" id="modalClose" type="button">Закрыть</button></div>
+    </div>
+  </div>
+</div>
 
 <footer><div class="container footer-row"><span class="logo" style="font-size:22px">socafe</span><span>Демонстрационный проект · 2026</span><span>Создано с любовью к кофе</span></div></footer>
 
 <script>
+const modal=document.getElementById('dishModal');
+const closeModal=()=>modal.classList.remove('open');
+document.querySelectorAll('.menu-card').forEach(card=>{
+  card.setAttribute('tabindex','0');
+  card.setAttribute('role','button');
+  const openDish=()=>{
+    const img=card.querySelector('img'),title=card.querySelector('h3'),desc=card.querySelector('.menu-info p'),price=card.querySelector('.price-row span');
+    document.getElementById('modalImage').src=img.src;
+    document.getElementById('modalImage').alt=img.alt;
+    document.getElementById('modalTitle').textContent=title.textContent;
+    document.getElementById('modalDescription').textContent=desc.textContent;
+    document.getElementById('modalPrice').textContent=price.textContent;
+    modal.classList.add('open');
+  };
+  card.addEventListener('click',openDish);
+  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDish();}});
+});
+document.getElementById('modalClose').addEventListener('click',closeModal);
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
 const tabs=document.querySelectorAll('.tab');
 const cards=document.querySelectorAll('.menu-card');
 tabs.forEach(tab=>tab.addEventListener('click',()=>{
